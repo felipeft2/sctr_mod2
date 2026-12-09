@@ -1,0 +1,428 @@
+Checking main.c...
+/home/znca209/coding/sctr_new/prototype/main.c:67:14: warning: unused parameter 'argv' [clang-diagnostic-unused-parameter]
+   67 | int main(int argv, char* argc[]){
+      |              ^
+/home/znca209/coding/sctr_new/prototype/main.c:67:26: warning: unused parameter 'argc' [clang-diagnostic-unused-parameter]
+   67 | int main(int argv, char* argc[]){
+      |                          ^
+Checking threads/source/pcap_thread.c...
+./data_structures/dynamic_array.h:1124:38: warning: The left operand of '<<' is a garbage value [clang-analyzer-core.UndefinedBinaryOperatorResult]
+ 1124 |     unsigned int hash = d[0] | (d[1] << 8) | (d[2] << 16) | (d[3] << 24);
+      |                                      ^
+/home/znca209/coding/sctr_new/prototype/threads/source/pcap_thread.c:72:29: note: Calling 'find_id'
+   72 |     struct worker* worker = find_id(workers, target_id);
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/znca209/coding/sctr_new/prototype/threads/source/pcap_thread.c:27:26: note: Calling 'stbds_hmget_key'
+   27 |     struct worker* ptr = hmget(workers, target_id);
+      |                          ^
+./data_structures/dynamic_array.h:419:21: note: expanded from macro 'hmget'
+  419 | #define hmget       stbds_hmget
+      |                     ^
+./data_structures/dynamic_array.h:599:32: note: expanded from macro 'stbds_hmget'
+  599 | #define stbds_hmget(t, k)     (stbds_hmgetp(t,k)->value)
+      |                                ^~~~~~~~~~~~~~~~~
+./data_structures/dynamic_array.h:581:13: note: expanded from macro 'stbds_hmgetp'
+  581 |     ((void) stbds_hmgeti(t,k), &(t)[stbds_temp((t)-1)])
+      |             ^~~~~~~~~~~~~~~~~
+./data_structures/dynamic_array.h:573:12: note: expanded from macro 'stbds_hmgeti'
+  573 |     ((t) = stbds_hmget_key_wrapper((t), sizeof *(t), (void*) STBDS_ADDRESSOF((t)->key, (k)), sizeof (t)->key, STBDS_HM_BINARY), \
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./data_structures/dynamic_array.h:716:43: note: expanded from macro 'stbds_hmget_key_wrapper'
+  716 | #define stbds_hmget_key_wrapper           stbds_hmget_key
+      |                                           ^
+./data_structures/dynamic_array.h:1315:13: note: Calling 'stbds_hmget_key_ts'
+ 1315 |   void *p = stbds_hmget_key_ts(a, elemsize, key, keysize, &temp, mode);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./data_structures/dynamic_array.h:1284:7: note: Assuming 'a' is not equal to NULL
+ 1284 |   if (a == NULL) {
+      |       ^~~~~~~~~
+./data_structures/dynamic_array.h:1284:3: note: Taking false branch
+ 1284 |   if (a == NULL) {
+      |   ^
+./data_structures/dynamic_array.h:1297:9: note: Assuming 'table' is not equal to null
+ 1297 |     if (table == 0) {
+      |         ^~~~~~~~~~
+./data_structures/dynamic_array.h:1297:5: note: Taking false branch
+ 1297 |     if (table == 0) {
+      |     ^
+./data_structures/dynamic_array.h:1300:24: note: Calling 'stbds_hm_find_slot'
+ 1300 |       ptrdiff_t slot = stbds_hm_find_slot(a, elemsize, key, keysize, keyoffset, mode);
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./data_structures/dynamic_array.h:1236:17: note: 'mode' is < STBDS_HM_STRING
+ 1236 |   size_t hash = mode >= STBDS_HM_STRING ? stbds_hash_string((char*)key,table->seed) : stbds_hash_bytes(key, keysize,table->seed);
+      |                 ^~~~
+./data_structures/dynamic_array.h:1236:17: note: '?' condition is false
+./data_structures/dynamic_array.h:1236:87: note: Calling 'stbds_hash_bytes'
+ 1236 |   size_t hash = mode >= STBDS_HM_STRING ? stbds_hash_string((char*)key,table->seed) : stbds_hash_bytes(key, keysize,table->seed);
+      |                                                                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./data_structures/dynamic_array.h:1123:7: note: 'len' is equal to 4
+ 1123 |   if (len == 4) {
+      |       ^~~
+./data_structures/dynamic_array.h:1123:3: note: Taking true branch
+ 1123 |   if (len == 4) {
+      |   ^
+./data_structures/dynamic_array.h:1124:38: note: The left operand of '<<' is a garbage value
+ 1124 |     unsigned int hash = d[0] | (d[1] << 8) | (d[2] << 16) | (d[3] << 24);
+      |                                 ~~~~ ^
+/home/znca209/coding/sctr_new/prototype/threads/source/pcap_thread.c:20:9: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   20 |         fprintf(stderr, "Error at %s: %d\n", file, line);
+      |         ^~~~~~~
+/home/znca209/coding/sctr_new/prototype/threads/source/pcap_thread.c:20:9: note: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   20 |         fprintf(stderr, "Error at %s: %d\n", file, line);
+      |         ^~~~~~~
+/home/znca209/coding/sctr_new/prototype/threads/source/pcap_thread.c:27:5: warning: Potential memory leak [clang-analyzer-unix.Malloc]
+   27 |     struct worker* ptr = hmget(workers, target_id);
+      |     ^
+/home/znca209/coding/sctr_new/prototype/threads/source/pcap_thread.c:109:5: note: Loop condition is true.  Entering loop body
+  109 |     for(;;){
+      |     ^
+/home/znca209/coding/sctr_new/prototype/threads/source/pcap_thread.c:118:12: note: Assuming the condition is false
+  118 |         if(!parse_packet_data(buffer, n, &pkt))
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/znca209/coding/sctr_new/prototype/threads/source/pcap_thread.c:118:9: note: Taking false branch
+  118 |         if(!parse_packet_data(buffer, n, &pkt))
+      |         ^
+/home/znca209/coding/sctr_new/prototype/threads/source/pcap_thread.c:121:12: note: Calling 'manage_id'
+  121 |         if(manage_id(vec, pkt.mcu_id, -1, ctx) 
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/znca209/coding/sctr_new/prototype/threads/source/pcap_thread.c:39:14: note: 'workers' is null
+   39 |     if(hmlen(workers) >= MAXWORKERS)
+      |              ^
+./data_structures/dynamic_array.h:428:21: note: expanded from macro 'hmlen'
+  428 | #define hmlen       stbds_hmlen
+      |                     ^
+./data_structures/dynamic_array.h:601:33: note: expanded from macro 'stbds_hmlen'
+  601 | #define stbds_hmlen(t)        ((t) ? (ptrdiff_t) stbds_header((t)-1)->length-1 : 0)
+      |                                 ^
+/home/znca209/coding/sctr_new/prototype/threads/source/pcap_thread.c:39:8: note: '?' condition is false
+   39 |     if(hmlen(workers) >= MAXWORKERS)
+      |        ^
+./data_structures/dynamic_array.h:428:21: note: expanded from macro 'hmlen'
+  428 | #define hmlen       stbds_hmlen
+      |                     ^
+./data_structures/dynamic_array.h:601:32: note: expanded from macro 'stbds_hmlen'
+  601 | #define stbds_hmlen(t)        ((t) ? (ptrdiff_t) stbds_header((t)-1)->length-1 : 0)
+      |                                ^
+/home/znca209/coding/sctr_new/prototype/threads/source/pcap_thread.c:39:5: note: Taking false branch
+   39 |     if(hmlen(workers) >= MAXWORKERS)
+      |     ^
+/home/znca209/coding/sctr_new/prototype/threads/source/pcap_thread.c:42:29: note: Calling 'find_id'
+   42 |     struct worker* worker = find_id(workers, target_id);
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/znca209/coding/sctr_new/prototype/threads/source/pcap_thread.c:27:26: note: Calling 'stbds_hmget_key'
+   27 |     struct worker* ptr = hmget(workers, target_id);
+      |                          ^
+./data_structures/dynamic_array.h:419:21: note: expanded from macro 'hmget'
+  419 | #define hmget       stbds_hmget
+      |                     ^
+./data_structures/dynamic_array.h:599:32: note: expanded from macro 'stbds_hmget'
+  599 | #define stbds_hmget(t, k)     (stbds_hmgetp(t,k)->value)
+      |                                ^~~~~~~~~~~~~~~~~
+./data_structures/dynamic_array.h:581:13: note: expanded from macro 'stbds_hmgetp'
+  581 |     ((void) stbds_hmgeti(t,k), &(t)[stbds_temp((t)-1)])
+      |             ^~~~~~~~~~~~~~~~~
+./data_structures/dynamic_array.h:573:12: note: expanded from macro 'stbds_hmgeti'
+  573 |     ((t) = stbds_hmget_key_wrapper((t), sizeof *(t), (void*) STBDS_ADDRESSOF((t)->key, (k)), sizeof (t)->key, STBDS_HM_BINARY), \
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./data_structures/dynamic_array.h:716:43: note: expanded from macro 'stbds_hmget_key_wrapper'
+  716 | #define stbds_hmget_key_wrapper           stbds_hmget_key
+      |                                           ^
+./data_structures/dynamic_array.h:1315:13: note: Calling 'stbds_hmget_key_ts'
+ 1315 |   void *p = stbds_hmget_key_ts(a, elemsize, key, keysize, &temp, mode);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./data_structures/dynamic_array.h:1284:7: note: 'a' is equal to NULL
+ 1284 |   if (a == NULL) {
+      |       ^
+./data_structures/dynamic_array.h:1284:3: note: Taking true branch
+ 1284 |   if (a == NULL) {
+      |   ^
+./data_structures/dynamic_array.h:1286:9: note: Calling 'stbds_arrgrowf'
+ 1286 |     a = stbds_arrgrowf(0, elemsize, 0, 1);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./data_structures/dynamic_array.h:766:33: note: 'a' is null
+  766 |   size_t min_len = stbds_arrlen(a) + addlen;
+      |                                 ^
+./data_structures/dynamic_array.h:541:34: note: expanded from macro 'stbds_arrlen'
+  541 | #define stbds_arrlen(a)        ((a) ? (ptrdiff_t) stbds_header(a)->length : 0)
+      |                                  ^
+./data_structures/dynamic_array.h:766:20: note: '?' condition is false
+  766 |   size_t min_len = stbds_arrlen(a) + addlen;
+      |                    ^
+./data_structures/dynamic_array.h:541:33: note: expanded from macro 'stbds_arrlen'
+  541 | #define stbds_arrlen(a)        ((a) ? (ptrdiff_t) stbds_header(a)->length : 0)
+      |                                 ^
+./data_structures/dynamic_array.h:770:7: note: 'min_len' is <= 'min_cap'
+  770 |   if (min_len > min_cap)
+      |       ^~~~~~~
+./data_structures/dynamic_array.h:770:3: note: Taking false branch
+  770 |   if (min_len > min_cap)
+      |   ^
+./data_structures/dynamic_array.h:773:31: note: 'a' is null
+  773 |   if (min_cap <= stbds_arrcap(a))
+      |                               ^
+./data_structures/dynamic_array.h:540:34: note: expanded from macro 'stbds_arrcap'
+  540 | #define stbds_arrcap(a)        ((a) ? stbds_header(a)->capacity : 0)
+      |                                  ^
+./data_structures/dynamic_array.h:773:18: note: '?' condition is false
+  773 |   if (min_cap <= stbds_arrcap(a))
+      |                  ^
+./data_structures/dynamic_array.h:540:33: note: expanded from macro 'stbds_arrcap'
+  540 | #define stbds_arrcap(a)        ((a) ? stbds_header(a)->capacity : 0)
+      |                                 ^
+./data_structures/dynamic_array.h:773:3: note: Taking false branch
+  773 |   if (min_cap <= stbds_arrcap(a))
+      |   ^
+./data_structures/dynamic_array.h:777:34: note: 'a' is null
+  777 |   if (min_cap < 2 * stbds_arrcap(a))
+      |                                  ^
+./data_structures/dynamic_array.h:540:34: note: expanded from macro 'stbds_arrcap'
+  540 | #define stbds_arrcap(a)        ((a) ? stbds_header(a)->capacity : 0)
+      |                                  ^
+./data_structures/dynamic_array.h:777:21: note: '?' condition is false
+  777 |   if (min_cap < 2 * stbds_arrcap(a))
+      |                     ^
+./data_structures/dynamic_array.h:540:33: note: expanded from macro 'stbds_arrcap'
+  540 | #define stbds_arrcap(a)        ((a) ? stbds_header(a)->capacity : 0)
+      |                                 ^
+./data_structures/dynamic_array.h:777:3: note: Taking false branch
+  777 |   if (min_cap < 2 * stbds_arrcap(a))
+      |   ^
+./data_structures/dynamic_array.h:779:12: note: 'min_cap' is < 4
+  779 |   else if (min_cap < 4)
+      |            ^~~~~~~
+./data_structures/dynamic_array.h:779:8: note: Taking true branch
+  779 |   else if (min_cap < 4)
+      |        ^
+./data_structures/dynamic_array.h:785:28: note: 'a' is null
+  785 |   b = STBDS_REALLOC(NULL, (a) ? stbds_header(a) : 0, elemsize * min_cap + sizeof(stbds_array_header));
+      |                            ^
+./data_structures/dynamic_array.h:460:38: note: expanded from macro 'STBDS_REALLOC'
+  460 | #define STBDS_REALLOC(c,p,s) realloc(p,s)
+      |                                      ^
+./data_structures/dynamic_array.h:785:27: note: '?' condition is false
+  785 |   b = STBDS_REALLOC(NULL, (a) ? stbds_header(a) : 0, elemsize * min_cap + sizeof(stbds_array_header));
+      |                           ^
+./data_structures/dynamic_array.h:785:7: note: Memory is allocated
+  785 |   b = STBDS_REALLOC(NULL, (a) ? stbds_header(a) : 0, elemsize * min_cap + sizeof(stbds_array_header));
+      |       ^
+./data_structures/dynamic_array.h:460:30: note: expanded from macro 'STBDS_REALLOC'
+  460 | #define STBDS_REALLOC(c,p,s) realloc(p,s)
+      |                              ^~~~~~~~~~~~
+./data_structures/dynamic_array.h:788:7: note: 'a' is equal to NULL
+  788 |   if (a == NULL) {
+      |       ^
+./data_structures/dynamic_array.h:788:3: note: Taking true branch
+  788 |   if (a == NULL) {
+      |   ^
+./data_structures/dynamic_array.h:1286:9: note: Returned allocated memory
+ 1286 |     a = stbds_arrgrowf(0, elemsize, 0, 1);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./data_structures/dynamic_array.h:1315:13: note: Returned allocated memory
+ 1315 |   void *p = stbds_hmget_key_ts(a, elemsize, key, keysize, &temp, mode);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/znca209/coding/sctr_new/prototype/threads/source/pcap_thread.c:27:26: note: Returned allocated memory
+   27 |     struct worker* ptr = hmget(workers, target_id);
+      |                          ^
+./data_structures/dynamic_array.h:419:21: note: expanded from macro 'hmget'
+  419 | #define hmget       stbds_hmget
+      |                     ^
+./data_structures/dynamic_array.h:599:32: note: expanded from macro 'stbds_hmget'
+  599 | #define stbds_hmget(t, k)     (stbds_hmgetp(t,k)->value)
+      |                                ^~~~~~~~~~~~~~~~~
+./data_structures/dynamic_array.h:581:13: note: expanded from macro 'stbds_hmgetp'
+  581 |     ((void) stbds_hmgeti(t,k), &(t)[stbds_temp((t)-1)])
+      |             ^~~~~~~~~~~~~~~~~
+./data_structures/dynamic_array.h:573:12: note: expanded from macro 'stbds_hmgeti'
+  573 |     ((t) = stbds_hmget_key_wrapper((t), sizeof *(t), (void*) STBDS_ADDRESSOF((t)->key, (k)), sizeof (t)->key, STBDS_HM_BINARY), \
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./data_structures/dynamic_array.h:716:43: note: expanded from macro 'stbds_hmget_key_wrapper'
+  716 | #define stbds_hmget_key_wrapper           stbds_hmget_key
+      |                                           ^
+/home/znca209/coding/sctr_new/prototype/threads/source/pcap_thread.c:27:5: note: Potential memory leak
+   27 |     struct worker* ptr = hmget(workers, target_id);
+      |     ^
+/home/znca209/coding/sctr_new/prototype/threads/source/pcap_thread.c:27:20: warning: incompatible pointer types initializing 'struct worker *' with an expression of type 'struct worker **'; dereference with * [clang-diagnostic-incompatible-pointer-types]
+   27 |     struct worker* ptr = hmget(workers, target_id);
+      |                    ^
+      |                          *
+/home/znca209/coding/sctr_new/prototype/threads/source/pcap_thread.c:47:13: warning: misleading indentation; statement is not part of the previous 'if' [clang-diagnostic-misleading-indentation]
+   47 |             function_params params = get_params(ctx, target_id);
+      |             ^
+/home/znca209/coding/sctr_new/prototype/threads/source/pcap_thread.c:44:9: note: previous statement is here
+   44 |         if(worker != NULL)
+      |         ^
+/home/znca209/coding/sctr_new/prototype/threads/source/pcap_thread.c:49:9: warning: incompatible pointer types assigning to 'struct worker **' from 'struct worker *'; take the address with & [clang-diagnostic-incompatible-pointer-types]
+   49 |         hmput(workers, target_id, temp);
+      |         ^
+./data_structures/dynamic_array.h:417:21: note: expanded from macro 'hmput'
+  417 | #define hmput       stbds_hmput
+      |                     ^
+./data_structures/dynamic_array.h:566:35: note: expanded from macro 'stbds_hmput'
+  566 |      (t)[stbds_temp((t)-1)].value = (v))
+      |                                   ^ ~~~
+/home/znca209/coding/sctr_new/prototype/threads/source/pcap_thread.c:100:9: warning: Value stored to 'rc' during its initialization is never read [clang-analyzer-deadcode.DeadStores]
+  100 |     int rc = scp(bind(sd, 
+      |         ^~
+/home/znca209/coding/sctr_new/prototype/threads/source/pcap_thread.c:100:9: note: Value stored to 'rc' during its initialization is never read
+  100 |     int rc = scp(bind(sd, 
+      |         ^~
+/home/znca209/coding/sctr_new/prototype/threads/source/pcap_thread.c:100:9: warning: unused variable 'rc' [clang-diagnostic-unused-variable]
+  100 |     int rc = scp(bind(sd, 
+      |         ^~
+/home/znca209/coding/sctr_new/prototype/threads/source/pcap_thread.c:117:9: warning: The bzero() function is obsoleted by memset() [clang-analyzer-security.insecureAPI.bzero]
+  117 |         bzero(&pkt, sizeof(struct packet_data));
+      |         ^~~~~
+/home/znca209/coding/sctr_new/prototype/threads/source/pcap_thread.c:117:9: note: The bzero() function is obsoleted by memset()
+  117 |         bzero(&pkt, sizeof(struct packet_data));
+      |         ^~~~~
+/home/znca209/coding/sctr_new/prototype/threads/source/pcap_thread.c:118:31: warning: passing 'char[2048]' to parameter of type 'const uint8_t *' (aka 'const unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [clang-diagnostic-pointer-sign]
+  118 |         if(!parse_packet_data(buffer, n, &pkt))
+      |                               ^~~~~~
+./utils/include/packets.h:24:39: note: passing argument to parameter 'buffer' here
+   24 | bool parse_packet_data(const uint8_t *buffer,size_t len,struct packet_data *pkt);
+      |                                       ^
+/home/znca209/coding/sctr_new/prototype/threads/source/pcap_thread.c:123:13: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  123 |             LOG(-1, "Pushed %d to worker %d", pkt.x, pkt.mcu_id);
+      |             ^
+./threads/include/worker_thread.h:9:5: note: expanded from macro 'LOG'
+    9 |     fprintf(stderr, "[worker %d] " fmt "\n", (id), ##__VA_ARGS__)
+      |     ^~~~~~~
+/home/znca209/coding/sctr_new/prototype/threads/source/pcap_thread.c:123:13: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+  123 |             LOG(-1, "Pushed %d to worker %d", pkt.x, pkt.mcu_id);
+      |             ^
+./threads/include/worker_thread.h:9:5: note: expanded from macro 'LOG'
+    9 |     fprintf(stderr, "[worker %d] " fmt "\n", (id), ##__VA_ARGS__)
+      |     ^~~~~~~
+/home/znca209/coding/sctr_new/prototype/threads/source/pcap_thread.c:123:47: warning: format specifies type 'int' but the argument has type 'current' (aka 'double') [clang-diagnostic-format]
+  123 |             LOG(-1, "Pushed %d to worker %d", pkt.x, pkt.mcu_id);
+      |                             ~~                ^
+      |                             %f
+./threads/include/worker_thread.h:9:54: note: expanded from macro 'LOG'
+    9 |     fprintf(stderr, "[worker %d] " fmt "\n", (id), ##__VA_ARGS__)
+      |                                    ~~~               ^~~~~~~~~~~
+Checking threads/source/worker_thread.c...
+/home/znca209/coding/sctr_new/prototype/threads/source/worker_thread.c:21:5: warning: The bzero() function is obsoleted by memset() [clang-analyzer-security.insecureAPI.bzero]
+   21 |     bzero(worker, sizeof(struct worker));
+      |     ^~~~~
+/home/znca209/coding/sctr_new/prototype/threads/source/worker_thread.c:21:5: note: The bzero() function is obsoleted by memset()
+   21 |     bzero(worker, sizeof(struct worker));
+      |     ^~~~~
+/home/znca209/coding/sctr_new/prototype/threads/source/worker_thread.c:57:20: warning: Value stored to 'ctx' during its initialization is never read [clang-analyzer-deadcode.DeadStores]
+   57 |     systemContext* ctx = wdata->ctx;
+      |                    ^~~   ~~~~~~~~~~
+/home/znca209/coding/sctr_new/prototype/threads/source/worker_thread.c:57:20: note: Value stored to 'ctx' during its initialization is never read
+   57 |     systemContext* ctx = wdata->ctx;
+      |                    ^~~   ~~~~~~~~~~
+/home/znca209/coding/sctr_new/prototype/threads/source/worker_thread.c:57:20: warning: unused variable 'ctx' [clang-diagnostic-unused-variable]
+   57 |     systemContext* ctx = wdata->ctx;
+      |                    ^~~
+/home/znca209/coding/sctr_new/prototype/threads/source/worker_thread.c:67:5: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   67 |     LOG(wdata->id, "Started worker");
+      |     ^
+./threads/include/worker_thread.h:9:5: note: expanded from macro 'LOG'
+    9 |     fprintf(stderr, "[worker %d] " fmt "\n", (id), ##__VA_ARGS__)
+      |     ^~~~~~~
+/home/znca209/coding/sctr_new/prototype/threads/source/worker_thread.c:67:5: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   67 |     LOG(wdata->id, "Started worker");
+      |     ^
+./threads/include/worker_thread.h:9:5: note: expanded from macro 'LOG'
+    9 |     fprintf(stderr, "[worker %d] " fmt "\n", (id), ##__VA_ARGS__)
+      |     ^~~~~~~
+/home/znca209/coding/sctr_new/prototype/threads/source/worker_thread.c:74:5: warning: The bzero() function is obsoleted by memset() [clang-analyzer-security.insecureAPI.bzero]
+   74 |     bzero(buffer, sizeof(buffer));
+      |     ^~~~~
+/home/znca209/coding/sctr_new/prototype/threads/source/worker_thread.c:74:5: note: The bzero() function is obsoleted by memset()
+   74 |     bzero(buffer, sizeof(buffer));
+      |     ^~~~~
+/home/znca209/coding/sctr_new/prototype/threads/source/worker_thread.c:75:5: warning: The bzero() function is obsoleted by memset() [clang-analyzer-security.insecureAPI.bzero]
+   75 |     bzero(&sin, sizeof(sin));
+      |     ^~~~~
+/home/znca209/coding/sctr_new/prototype/threads/source/worker_thread.c:75:5: note: The bzero() function is obsoleted by memset()
+   75 |     bzero(&sin, sizeof(sin));
+      |     ^~~~~
+/home/znca209/coding/sctr_new/prototype/threads/source/worker_thread.c:92:9: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   92 |         LOG(wdata->id, "Waiting on queue %p", (void *)fila);
+      |         ^
+./threads/include/worker_thread.h:9:5: note: expanded from macro 'LOG'
+    9 |     fprintf(stderr, "[worker %d] " fmt "\n", (id), ##__VA_ARGS__)
+      |     ^~~~~~~
+/home/znca209/coding/sctr_new/prototype/threads/source/worker_thread.c:92:9: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   92 |         LOG(wdata->id, "Waiting on queue %p", (void *)fila);
+      |         ^
+./threads/include/worker_thread.h:9:5: note: expanded from macro 'LOG'
+    9 |     fprintf(stderr, "[worker %d] " fmt "\n", (id), ##__VA_ARGS__)
+      |     ^~~~~~~
+/home/znca209/coding/sctr_new/prototype/threads/source/worker_thread.c:96:13: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   96 |             LOG(wdata->id, "Found some error, killing thread");
+      |             ^
+./threads/include/worker_thread.h:9:5: note: expanded from macro 'LOG'
+    9 |     fprintf(stderr, "[worker %d] " fmt "\n", (id), ##__VA_ARGS__)
+      |     ^~~~~~~
+/home/znca209/coding/sctr_new/prototype/threads/source/worker_thread.c:96:13: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   96 |             LOG(wdata->id, "Found some error, killing thread");
+      |             ^
+./threads/include/worker_thread.h:9:5: note: expanded from macro 'LOG'
+    9 |     fprintf(stderr, "[worker %d] " fmt "\n", (id), ##__VA_ARGS__)
+      |     ^~~~~~~
+/home/znca209/coding/sctr_new/prototype/threads/source/worker_thread.c:99:9: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   99 |         LOG(wdata->id, "Got %d", data);
+      |         ^
+./threads/include/worker_thread.h:9:5: note: expanded from macro 'LOG'
+    9 |     fprintf(stderr, "[worker %d] " fmt "\n", (id), ##__VA_ARGS__)
+      |     ^~~~~~~
+/home/znca209/coding/sctr_new/prototype/threads/source/worker_thread.c:99:9: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   99 |         LOG(wdata->id, "Got %d", data);
+      |         ^
+./threads/include/worker_thread.h:9:5: note: expanded from macro 'LOG'
+    9 |     fprintf(stderr, "[worker %d] " fmt "\n", (id), ##__VA_ARGS__)
+      |     ^~~~~~~
+/home/znca209/coding/sctr_new/prototype/threads/source/worker_thread.c:99:34: warning: format specifies type 'int' but the argument has type 'struct packet_data' [clang-diagnostic-format]
+   99 |         LOG(wdata->id, "Got %d", data);
+      |                                  ^
+./threads/include/worker_thread.h:9:54: note: expanded from macro 'LOG'
+    9 |     fprintf(stderr, "[worker %d] " fmt "\n", (id), ##__VA_ARGS__)
+      |                                    ~~~               ^~~~~~~~~~~
+/home/znca209/coding/sctr_new/prototype/threads/source/worker_thread.c:102:13: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  102 |             LOG(wdata->id, "Data is older, dropping packet");
+      |             ^
+./threads/include/worker_thread.h:9:5: note: expanded from macro 'LOG'
+    9 |     fprintf(stderr, "[worker %d] " fmt "\n", (id), ##__VA_ARGS__)
+      |     ^~~~~~~
+/home/znca209/coding/sctr_new/prototype/threads/source/worker_thread.c:102:13: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+  102 |             LOG(wdata->id, "Data is older, dropping packet");
+      |             ^
+./threads/include/worker_thread.h:9:5: note: expanded from macro 'LOG'
+    9 |     fprintf(stderr, "[worker %d] " fmt "\n", (id), ##__VA_ARGS__)
+      |     ^~~~~~~
+/home/znca209/coding/sctr_new/prototype/threads/source/worker_thread.c:130:9: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  130 |         LOG(wdata->id, "Echoed %s", buffer);
+      |         ^
+./threads/include/worker_thread.h:9:5: note: expanded from macro 'LOG'
+    9 |     fprintf(stderr, "[worker %d] " fmt "\n", (id), ##__VA_ARGS__)
+      |     ^~~~~~~
+/home/znca209/coding/sctr_new/prototype/threads/source/worker_thread.c:130:9: note: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+  130 |         LOG(wdata->id, "Echoed %s", buffer);
+      |         ^
+./threads/include/worker_thread.h:9:5: note: expanded from macro 'LOG'
+    9 |     fprintf(stderr, "[worker %d] " fmt "\n", (id), ##__VA_ARGS__)
+      |     ^~~~~~~
+/home/znca209/coding/sctr_new/prototype/threads/source/worker_thread.c:136:1: warning: non-void function does not return a value in all control paths [clang-diagnostic-return-type]
+  136 | }
+      | ^
+Checking utils/source/functions.c...
+Checking utils/source/packets.c...
+/home/znca209/coding/sctr_new/prototype/utils/source/packets.c:16:14: warning: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   16 |     int sz = snprintf(
+      |              ^~~~~~~~
+/home/znca209/coding/sctr_new/prototype/utils/source/packets.c:16:14: note: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11
+   16 |     int sz = snprintf(
+      |              ^~~~~~~~
+/home/znca209/coding/sctr_new/prototype/utils/source/packets.c:26:12: warning: unused parameter 'len' [clang-diagnostic-unused-parameter]
+   26 |     size_t len,
+      |            ^
+Checking utils/source/system_context.c...
+/home/znca209/coding/sctr_new/prototype/utils/source/system_context.c:10:5: error: call to undeclared library function 'memset' with type 'void *(void *, int, unsigned long)'; ISO C99 and later do not support implicit function declarations [clang-diagnostic-implicit-function-declaration]
+   10 |     memset(
+      |     ^
+/home/znca209/coding/sctr_new/prototype/utils/source/system_context.c:10:5: note: include the header <string.h> or explicitly provide a declaration for 'memset'
+Checking data_structures/concurrent_queue.c...

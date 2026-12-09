@@ -1,0 +1,9 @@
+{
+  "default50": { "pickup50": 50, "dropout50": 0.95 },
+  "default51": { "pickup51": 10, "tms": 0.5, "k": 0.14, "alpha": 0.02, "k_reset": 13.5 },
+  "mcus": [
+    { "id": 1, "pickup50": 4.5, "pickup51": 4.0 },
+    { "id": 2, "pickup50": 80, "pickup51": 20 },
+    { "id": 3, "pickup51": 15, "tms": 0.3 }
+  ]
+}

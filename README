@@ -1,0 +1,7 @@
+Para a execução, rode o seguinte comando no terminal:
+
+make UI=1 run
+
+Pode-se ter problemas no windows, é recomendado usar o WSL2 com os pacotes:
+
+apt install build-essential libsdl2-dev 
